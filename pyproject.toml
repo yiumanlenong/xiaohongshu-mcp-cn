@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "xhs-kit"
+version = "0.1.4"
+description = "小红书自动化工具箱 - 覆盖内容生产、发布、运营全流程"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "luweizheng", email = "luweizheng36@hotmail.com" }
+]
+keywords = ["xiaohongshu", "mcp", "automation", "playwright"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "playwright>=1.40.0",
+    "mcp>=1.0.0,<2",
+    "pydantic>=2.0",
+    "click>=8.0",
+    "pillow>=10.0.0",
+    "pyzbar>=0.1.9",
+    "qrcode>=7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+xhs-kit = "xhs_kit.po.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yiumanlenong/xiaohongshu-mcp-cn"
+Repository = "https://github.com/yiumanlenong/xiaohongshu-mcp-cn"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xhs_kit"]
+
+[tool.hatch.build.targets.editable]
+packages = ["src/xhs_kit"]
+
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
